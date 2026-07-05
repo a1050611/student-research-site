@@ -230,8 +230,8 @@ export default function StudyLogDashboard() {
       <header style={{ backgroundColor: "#002060", color: "#fff", padding: "15px 20px", display: "flex", flexDirection: "column", gap: "10px", boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
         <div style={{ display: "flex", alignItems: "center", width: "100%", flexWrap: "wrap", gap: "15px" }}>
           
-          {/* 新要求結構：[空格內容可編輯] 研究學習日誌 [年/月/日] */}
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: "1 1 100%", lgFlex: "1", flexWrap: "wrap" }}>
+          {/* 修正後的結構：移除了不合法的 lgFlex 屬性 */}
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: "1 1 auto", flexWrap: "wrap" }}>
             <input
               type="text"
               value={tempNote}
@@ -417,7 +417,7 @@ export default function StudyLogDashboard() {
                 onChange={(e) => setNewPresetTaskName(e.target.value)}
                 style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ccc" }}
               />
-              <div style={{ display: "grid", gridTemplateColumns: "1fr", smGridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "0.9rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "10px", fontSize: "0.9rem" }}>
                 <div>
                   <label style={{ display: "block", color: "#666" }}>起始時間：</label>
                   <input type="date" value={taskStartDate} onChange={(e) => setTaskStartDate(e.target.value)} style={{ width: "100%", padding: "4px" }} />
