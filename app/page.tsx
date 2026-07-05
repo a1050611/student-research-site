@@ -208,12 +208,30 @@ export default function StudyLogDashboard() {
   return (
     <div style={{ backgroundColor: "#f4f6f9", minHeight: "100vh", fontFamily: "sans-serif", color: "#333" }}>
       
+      {/* 注入 RWD 斷點樣式：讓手機版與電腦版能自適應切換 */}
+      <style>{`
+        .rwd-grid {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 30px !important;
+        }
+        .rwd-item {
+          width: 100% !important;
+        }
+        @media (min-width: 900px) {
+          .rwd-grid {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+          }
+        }
+      `}</style>
+
       {/* 頂部導覽列 - 海軍藍 */}
-      <header style={{ backgroundColor: "#002060", color: "#fff", padding: "15px 40px", display: "flex", flexDirection: "column", gap: "10px", boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+      <header style={{ backgroundColor: "#002060", color: "#fff", padding: "15px 20px", display: "flex", flexDirection: "column", gap: "10px", boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
         <div style={{ display: "flex", alignItems: "center", width: "100%", flexWrap: "wrap", gap: "15px" }}>
           
           {/* 新要求結構：[空格內容可編輯] 研究學習日誌 [年/月/日] */}
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: 1, minWidth: "300px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px", flex: "1 1 100%", lgFlex: "1", flexWrap: "wrap" }}>
             <input
               type="text"
               value={tempNote}
@@ -225,12 +243,13 @@ export default function StudyLogDashboard() {
                 borderRadius: "6px",
                 color: "#fff",
                 padding: "8px 12px",
-                fontSize: "1.2rem",
-                width: "280px",
+                fontSize: "1.1rem",
+                width: "100%",
+                maxWidth: "280px",
                 fontWeight: "500"
               }}
             />
-            <span style={{ fontSize: "1.5rem", fontWeight: "bold", letterSpacing: "1px", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: "1.3rem", fontWeight: "bold", letterSpacing: "1px", whiteSpace: "nowrap" }}>
               研究學習日誌 {formatDisplayDate(selectedDate)}
             </span>
             <button
@@ -243,8 +262,7 @@ export default function StudyLogDashboard() {
                 borderRadius: "6px",
                 cursor: "pointer",
                 fontWeight: "bold",
-                fontSize: "0.9rem",
-                marginLeft: "5px"
+                fontSize: "0.9rem"
               }}
             >
               儲存變更
@@ -252,7 +270,7 @@ export default function StudyLogDashboard() {
           </div>
           
           {/* 5. 每日更新日誌日期快捷選擇與跳轉 */}
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginLeft: "auto" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <span style={{ fontSize: "0.95rem", opacity: 0.9 }}>跳轉指定日誌：</span>
             <input
               type="date"
@@ -267,26 +285,26 @@ export default function StudyLogDashboard() {
         </div>
       </header>
 
-      {/* 主內容區 */}
-      <main style={{ maxWidth: "1400px", margin: "30px auto", padding: "0 20px", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "30px" }}>
+      {/* 主內容區 - 套用 rwd-grid 類別 */}
+      <main className="rwd-grid" style={{ maxWidth: "1400px", margin: "30px auto", padding: "0 20px" }}>
         
         {/* 左側欄 */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
+        <div className="rwd-item" style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
           
           {/* 今日學習時間（計時器）區塊 */}
           <section style={{ backgroundColor: "#fff", borderRadius: "12px", padding: "25px", boxShadow: "0 4px 6px rgba(0,0,0,0.05)", borderLeft: "6px solid #002060" }}>
             <h2 style={{ color: "#002060", fontSize: "1.4rem", marginBottom: "20px", borderBottom: "2px solid #eef2f6", paddingBottom: "10px" }}>今日學習時間與任務</h2>
             <div style={{ display: "flex", flexDirection: "column", gap: "15px" }}>
-              <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
                 <label style={{ fontWeight: "bold", width: "80px" }}>任務名稱:</label>
                 <input
                   type="text"
                   value={currentTaskName}
                   onChange={(e) => setCurrentTaskName(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: "6px", border: "1px solid #ccc" }}
+                  style={{ flex: 1, minWidth: "180px", padding: "8px 12px", borderRadius: "6px", border: "1px solid #ccc" }}
                 />
               </div>
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: "#f0f4f8", padding: "20px", borderRadius: "8px", marginTop: "10px" }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", backgroundColor: "#f0f4f8", padding: "20px", borderRadius: "8px", marginTop: "10px", flexWrap: "wrap", gap: "15px" }}>
                 <div>
                   <div style={{ fontSize: "0.9rem", color: "#666" }}>當前任務：{currentTaskName}</div>
                   <div style={{ fontSize: "2.5rem", fontWeight: "bold", color: "#002060", fontFamily: "monospace", margin: "5px 0" }}>
@@ -315,7 +333,7 @@ export default function StudyLogDashboard() {
           <section style={{ backgroundColor: "#fff", borderRadius: "12px", padding: "25px", boxShadow: "0 4px 6px rgba(0,0,0,0.05)", borderLeft: "6px solid #002060" }}>
             <h2 style={{ color: "#002060", fontSize: "1.4rem", marginBottom: "20px", borderBottom: "2px solid #eef2f6", paddingBottom: "10px" }}>每日打卡與記錄</h2>
             
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", flexWrap: "wrap", gap: "15px" }}>
               <div style={{ display: "flex", gap: "10px" }}>
                 <button
                   onClick={() => updateCurrentRecord({ punchedIn: true })}
@@ -383,7 +401,7 @@ export default function StudyLogDashboard() {
         </div>
 
         {/* 右側欄 */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
+        <div className="rwd-item" style={{ display: "flex", flexDirection: "column", gap: "30px" }}>
           
           {/* 任務完成狀況區塊 */}
           <section style={{ backgroundColor: "#fff", borderRadius: "12px", padding: "25px", boxShadow: "0 4px 6px rgba(0,0,0,0.05)", borderLeft: "6px solid #002060" }}>
@@ -399,16 +417,16 @@ export default function StudyLogDashboard() {
                 onChange={(e) => setNewPresetTaskName(e.target.value)}
                 style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ccc" }}
               />
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "0.9rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr", smGridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "0.9rem" }}>
                 <div>
                   <label style={{ display: "block", color: "#666" }}>起始時間：</label>
-                  <input type="date" value={taskStartDate} onChange={(e) => setTaskStartDate(e.target.value)} style={{ width: "90%", padding: "4px" }} />
-                  <input type="time" value={taskStartTime} onChange={(e) => setTaskStartTime(e.target.value)} style={{ width: "90%", padding: "4px", marginTop: "4px" }} />
+                  <input type="date" value={taskStartDate} onChange={(e) => setTaskStartDate(e.target.value)} style={{ width: "100%", padding: "4px" }} />
+                  <input type="time" value={taskStartTime} onChange={(e) => setTaskStartTime(e.target.value)} style={{ width: "100%", padding: "4px", marginTop: "4px" }} />
                 </div>
                 <div>
                   <label style={{ display: "block", color: "#666" }}>結束時間：</label>
-                  <input type="date" value={taskEndDate} onChange={(e) => setTaskEndDate(e.target.value)} style={{ width: "90%", padding: "4px" }} />
-                  <input type="time" value={taskEndTime} onChange={(e) => setTaskEndTime(e.target.value)} style={{ width: "90%", padding: "4px", marginTop: "4px" }} />
+                  <input type="date" value={taskEndDate} onChange={(e) => setTaskEndDate(e.target.value)} style={{ width: "100%", padding: "4px" }} />
+                  <input type="time" value={taskEndTime} onChange={(e) => setTaskEndTime(e.target.value)} style={{ width: "100%", padding: "4px", marginTop: "4px" }} />
                 </div>
               </div>
               <div>
@@ -433,8 +451,8 @@ export default function StudyLogDashboard() {
                 <p style={{ color: "#999", textAlign: "center", fontSize: "0.9rem" }}>今日尚未建立任何進度任務</p>
               ) : (
                 currentRecord.tasks.map((task) => (
-                  <div key={task.id} style={{ border: "1px solid #eef2f6", padding: "12px", borderRadius: "6px", display: "flex", justifyContent: "space-between", alignItems: "center", backgroundColor: "#fff" }}>
-                    <div>
+                  <div key={task.id} style={{ border: "1px solid #eef2f6", padding: "12px", borderRadius: "6px", display: "flex", justifyContent: "space-between", alignItems: "center", backgroundColor: "#fff", flexWrap: "wrap", gap: "10px" }}>
+                    <div style={{ flex: 1, minWidth: "200px" }}>
                       <div style={{ fontWeight: "bold" }}>{task.name}</div>
                       <div style={{ fontSize: "0.75rem", color: "#888", marginTop: "4px" }}>
                         ⏱️ {task.startDate} {task.startTime} ~ {task.endDate} {task.endTime}
@@ -465,17 +483,17 @@ export default function StudyLogDashboard() {
       {/* 下方通欄看板區 */}
       <footer style={{ maxWidth: "1400px", margin: "0 auto 50px auto", padding: "0 20px" }}>
         
-        {/* 今日統計看板 */}
+        {/* 今日統計看板 - 套用 rwd-grid 類別 */}
         <section style={{ backgroundColor: "#fff", borderRadius: "12px", padding: "25px", boxShadow: "0 4px 6px rgba(0,0,0,0.05)", borderTop: "6px solid #002060" }}>
           <h2 style={{ color: "#002060", fontSize: "1.5rem", marginBottom: "20px", borderBottom: "2px solid #eef2f6", paddingBottom: "10px" }}>今日統計與心得覆盤看板</h2>
           
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "25px" }}>
+          <div className="rwd-grid">
             
             {/* 分區: 進度總覽 */}
-            <div style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px" }}>
+            <div className="rwd-item" style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px", boxSizing: "border-box" }}>
               <h3 style={{ fontSize: "1.1rem", color: "#002060", margin: "0 0 12px 0", fontWeight: "bold" }}>任務進度總覽</h3>
-              <div style={{ display: "flex", alignItems: "center", gap: "15px", marginTop: "15px" }}>
-                <div style={{ width: "80px", height: "80px", borderRadius: "50%", border: "6px solid #002060", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem", fontWeight: "bold", color: "#002060" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "15px", marginTop: "15px", flexWrap: "wrap" }}>
+                <div style={{ width: "80px", height: "80px", borderRadius: "50%", border: "6px solid #002060", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem", fontWeight: "bold", color: "#002060", flexShrink: 0 }}>
                   {totalProgressPercent}%
                 </div>
                 <div>
@@ -486,7 +504,7 @@ export default function StudyLogDashboard() {
             </div>
 
             {/* 分區: 研究時間與事項 */}
-            <div style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px" }}>
+            <div className="rwd-item" style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px", boxSizing: "border-box" }}>
               <h3 style={{ fontSize: "1.1rem", color: "#002060", margin: "0 0 12px 0", fontWeight: "bold" }}>研究時間與計時事項</h3>
               <p style={{ margin: "5px 0", fontSize: "0.95rem" }}>
                 🕒 今日累計投入時間：<strong style={{ fontSize: "1.2rem", color: "#002060" }}>{formatTime(currentRecord.studyTime)}</strong>
@@ -500,7 +518,7 @@ export default function StudyLogDashboard() {
             </div>
 
             {/* 分區: 已完成任務清單摘要 */}
-            <div style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px" }}>
+            <div className="rwd-item" style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px", boxSizing: "border-box" }}>
               <h3 style={{ fontSize: "1.1rem", color: "#002060", margin: "0 0 12px 0", fontWeight: "bold" }}>已追蹤任務明細</h3>
               <ul style={{ paddingLeft: "20px", margin: 0, fontSize: "0.9rem", display: "flex", flexDirection: "column", gap: "6px" }}>
                 {currentRecord.tasks.map((t) => (
@@ -513,7 +531,7 @@ export default function StudyLogDashboard() {
             </div>
 
             {/* 分區: 覆盤與備忘錄 */}
-            <div style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px" }}>
+            <div className="rwd-item" style={{ backgroundColor: "#f8f9fa", padding: "18px", borderRadius: "8px", boxSizing: "border-box" }}>
               <h3 style={{ fontSize: "1.1rem", color: "#002060", margin: "0 0 12px 0", fontWeight: "bold" }}>心得覆盤與隔日提醒</h3>
               
               <div style={{ display: "flex", gap: "8px", marginBottom: "12px" }}>
@@ -522,7 +540,7 @@ export default function StudyLogDashboard() {
                   placeholder="輸入今日心得或明日提醒..."
                   value={newReflection}
                   onChange={(e) => setNewReflection(e.target.value)}
-                  style={{ flex: 1, padding: "6px", borderRadius: "4px", border: "1px solid #ccc", fontSize: "0.9rem" }}
+                  style={{ flex: 1, padding: "6px", borderRadius: "4px", border: "1px solid #ccc", fontSize: "0.9rem", minWidth: "100px" }}
                 />
                 <button
                   onClick={() => {
@@ -531,7 +549,7 @@ export default function StudyLogDashboard() {
                     updateCurrentRecord({ reflections: [...currentRecord.reflections, newRef] });
                     setNewReflection("");
                   }}
-                  style={{ backgroundColor: "#002060", color: "#fff", border: "none", padding: "6px 12px", borderRadius: "4px", cursor: "pointer", fontSize: "0.9rem" }}
+                  style={{ backgroundColor: "#002060", color: "#fff", border: "none", padding: "6px 12px", borderRadius: "4px", cursor: "pointer", fontSize: "0.9rem", flexShrink: 0 }}
                 >
                   新增
                 </button>
@@ -539,11 +557,11 @@ export default function StudyLogDashboard() {
 
               <div style={{ display: "flex", flexDirection: "column", gap: "6px", maxHeight: "120px", overflowY: "auto" }}>
                 {currentRecord.reflections.map((ref) => (
-                  <div key={ref.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", backgroundColor: "#fff", padding: "6px 10px", borderRadius: "4px", fontSize: "0.85rem", border: "1px solid #eef2f6" }}>
-                    <span>💡 {ref.content}</span>
+                  <div key={ref.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", backgroundColor: "#fff", padding: "6px 10px", borderRadius: "4px", fontSize: "0.85rem", border: "1px solid #eef2f6", gap: "10px" }}>
+                    <span style={{ wordBreak: "break-all" }}>💡 {ref.content}</span>
                     <button
                       onClick={() => updateCurrentRecord({ reflections: currentRecord.reflections.filter((r) => r.id !== ref.id) })}
-                      style={{ background: "none", border: "none", color: "#d9383a", cursor: "pointer", fontWeight: "bold" }}
+                      style={{ background: "none", border: "none", color: "#d9383a", cursor: "pointer", fontWeight: "bold", flexShrink: 0 }}
                     >
                       ✕
                     </button>
